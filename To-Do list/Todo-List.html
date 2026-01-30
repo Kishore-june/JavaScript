@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="./Css/todolist.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TO-DO LIST</title>
+
+</head>
+
+<body>
+
+<div class="container">
+    <h2>📝 TO-DO List</h2>
+
+    <div class="input-group">
+        <input type="text" placeholder="Make a List" id="box">
+        <input type="button" value="Add" onclick="add_item()">
+    </div>
+
+    <ul id="list_item"></ul>
+    <div class="hint">Click item to remove</div>
+</div>
+
+<script>
+function add_item(){
+    let item = document.getElementById('box');
+    let list_item = document.getElementById('list_item');
+
+    if(item.value != ""){
+        let make_li = document.createElement("li");
+        make_li.textContent = item.value;
+        list_item.appendChild(make_li);
+        item.value = "";
+
+        make_li.onclick = function(){
+            this.remove();
+        }
+    } else {
+        alert("Please Add The List");
+    }
+}
+</script>
+
+</body>
+</html>
